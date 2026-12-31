@@ -12,182 +12,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-<style>
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#1f2937;
-    color:white;
-}
-
-header{
-    background:#111827;
-    padding:20px;
-    text-align:center;
-}
-
-h1{
-    margin:0 0 15px;
-}
-
-.panel{
-    background:#374151;
-    margin:20px;
-    padding:20px;
-    border-radius:10px;
-}
-
-label{
-    display:block;
-    margin-bottom:15px;
-}
-
-input,
-textarea,
-    select{
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:8px;
-    box-sizing:border-box;
-}
-
-button{
-    background:#2563eb;
-    color:white;
-    border:none;
-    padding:10px 16px;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#3b82f6;
-}
-
-.shelf{
-    margin:20px;
-}
-
-.shelf-title{
-    margin-bottom:10px;
-}
-
-.shelf-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-.bin{
-    width:120px;
-    min-height:90px;
-    border-radius:10px;
-    padding:10px;
-    text-align:center;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.bin:hover{
-    transform:scale(1.05);
-}
-
-.empty{
-    background:#6b7280;
-}
-
-.full{
-    background:#16a34a;
-}
-
-.hidden{
-    display:none;
-}
-
-#editor textarea{
-    height:150px;
-}
-
-#status{
-    color:#d1d5db;
-    margin-top:10px;
-}
-
-@media(max-width:700px){
-
-    .bin{
-        width:90px;
-        min-height:75px;
-    }
-
-}
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.7);
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    z-index:1000;
-}
-
-.modal-content{
-
-    background:#374151;
-
-    width:90%;
-    max-width:700px;
-
-    padding:25px;
-
-    border-radius:12px;
-
-    position:relative;
-}
-
-.close-btn{
-
-    position:absolute;
-
-    top:10px;
-    right:10px;
-
-    width:40px;
-    height:40px;
-
-    background:#dc2626;
-
-    border:none;
-
-    border-radius:50%;
-
-    color:white;
-
-    cursor:pointer;
-}
-
-.close-btn:hover{
-    background:#ef4444;
-}
-
-.hidden{
-    display:none;
-}
-
-.modal textarea{
-    height:200px;
-}
-    
-</style>
+<link rel="stylesheet" href="./garage.css">
 </head>
 <body>
 
 <header>
-    <h1>Papi's Bin Finder Program</h1>
+    <h1>🔧 Papi's Bin Finder</h1>
 
     <input
         id="search"
@@ -199,15 +29,17 @@ button:hover{
 
     <h2>Shelf Settings</h2>
 
-    <label>
-        Total Bins
-        <input id="totalBins" type="number" min="1" max="500">
-    </label>
+    <div class="panel-fields">
+        <label>
+            Total Bins
+            <input id="totalBins" type="number" min="1" max="500">
+        </label>
 
-    <label>
-        Bins Per Shelf
-        <input id="binsPerShelf" type="number" min="1" max="50">
-    </label>
+        <label>
+            Bins Per Shelf
+            <input id="binsPerShelf" type="number" min="1" max="50">
+        </label>
+    </div>
 
     <button id="saveLayout">
         Save Layout
@@ -262,15 +94,15 @@ button:hover{
 
 <div id="qrcode"></div>
 
-<br>
-
-<button id="printLabel">
+<div class="modal-actions">
+<button id="printLabel" class="secondary">
     Print This Label
 </button>
 
-<button id="printAllLabels">
+<button id="printAllLabels" class="secondary">
     Print All Labels
 </button>
+</div>
 
 <div id="status"></div>
 
@@ -328,7 +160,7 @@ let currentBin = null;
             return "#06b6d4";
 
         default:
-            return "#374151";
+            return "#4b5563";
     }
 }
 
@@ -489,8 +321,10 @@ function renderBins(filter=""){
 
         card.className = "bin";
 
-card.style.backgroundColor =
-getCategoryColor(bin.category);
+card.style.setProperty(
+    "--accent",
+    getCategoryColor(bin.category)
+);
 
         card.innerHTML = `
     <strong>${binId}</strong>
